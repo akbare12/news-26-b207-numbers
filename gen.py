@@ -68,15 +68,15 @@ CARDS = [
  dict(n=6, tag="[C]", src="Reuters", hue=(140, 100, 50),
       head="Bogor: Flooded Gold Mine, 13 Dead, 13 Missing",
       deck="Illegal mine floods ~100m underground after heavy rain. 13 still missing.", scene="mine"),
- dict(n=7, tag="[R]", src="Reuters", hue=(70, 70, 110),
-      head="Netanyahu: Judge Urges Bribery Charge Dropped",
-      deck="Judge urges prosecutors to drop Case 4000, the only bribery charge.", scene="court"),
+ dict(n=7, tag="[C]", src="Reuters", hue=(90, 110, 60),
+      head="Iraq PM Cracks Down on Two Armed Factions",
+      deck="Sudani moves against two powerful armed factions in a bid to rein in militias.", scene="iraq"),
  dict(n=8, tag="[C]", src="AP", hue=(110, 60, 90),
       head="N. Korea: Kim Tours Nuclear Plant, Urges Tactical Arms",
       deck="Kim visits a nuclear-material plant and calls for wider tactical nuclear use.", scene="nuke"),
- dict(n=9, tag="[C]", src="NPR", hue=(40, 80, 140),
-      head="SpaceX Wins Approval for 1M Orbital Satellites",
-      deck="FCC authorises up to 1M orbital compute modules. Approved Nov 25.", scene="space"),
+ dict(n=9, tag="[C]", src="Reuters", hue=(150, 110, 40),
+      head="Spain Heads to Snap Election on Sunday",
+      deck="Voters head to the polls on Sunday in a snap election.", scene="spain"),
  dict(n=10, tag="[C]", src="ONS", hue=(60, 110, 110),
       head="UK Migration Falls to 77,000, Lowest Since 1997",
       deck="Net migration falls to 77,000 in the year to June 2026, lowest since 1997.", scene="plane"),
@@ -100,7 +100,7 @@ ALSO = [
  (19, "[R]", "Ukraine drones damage 5 jets at Savasleyka airbase [R] · 25 Nov"),
  (20, "[CL]", "UKMTO: blast reported near tanker off Oman [CL] · 25 Nov"),
  (21, "[C]", "Saudi coalition destroys 50 Houthi targets"),
- (22, "[C]", "Iraq PM cracks down on two powerful armed factions"),
+ (22, "[R]", "Netanyahu: judge urges Case 4000 bribery charge dropped [R] · 25 Nov"),
  (23, "[C]", "Australia-Fiji treaties enter into force"),
  (24, "[C]", "US and Qatar to help Venezuela clear bank arrears"),
  (25, "[C]", "Schaeffler sells 6.5% stake in Indian unit for $330m"),
@@ -111,8 +111,8 @@ ALSO = [
  (30, "[C]", "Copernicus confirms longest stretch above 2°C warming"),
  (31, "[R]", "Nvidia halts AI server shipments to 4 countries"),
  (32, "[C]", "Norse Atlantic suspends all flights, warns of bankruptcy"),
- (33, "[C]", "Spain heads to snap election on Sunday"),
- (34, "[C]", "Gukesh draws Game 3 in world chess title match"),
+ (33, "[CL]", "SpaceX wins approval for 1M orbital satellites [CL] · 25 Nov"),
+ (34, "[C]", "Flinders Island wildfire destroys homes, 14,000 ha burned"),
  (35, "[C]", "Gold falls to $3,572/oz, down 0.2% on Thursday"),
  (36, "[C]", "Wall Street shut for Thanksgiving; S&P futures +0.5%"),
  (37, "[C]", "UN rights chief warns of atrocity-crime risk in Gaza"),
@@ -136,21 +136,21 @@ UTC = [
  ("16:00", "Spain explainer"),
 ]
 STRIP = [("$94.61", "BRENT, WED CLOSE"), ("+0.9%", "BRENT, THURSDAY"),
-         ("87", "HEADLINES TRACKED"), ("1M", "SPACE SATELLITES"),
-         ("20%", "CHINA TARIFF TOP"), ("430", "DATA POINTS CHECKED")]
+         ("87", "DRONES DOWNED"), ("1M", "SPACE SATELLITES"),
+         ("20%", "CHINA TARIFF TOP"), ("430", "CV90 VEHICLES")]
 REGIONS = [("EUROPE", 9), ("MIDDLE EAST", 8), ("AMERICAS", 8), ("ASIA", 6),
-           ("GLOBAL", 3), ("OCEANIA", 2), ("AFRICA", 1)]
+           ("GLOBAL", 2), ("OCEANIA", 3), ("AFRICA", 1)]
 # pins: (story no, city, lon, lat)
 PINS = [(1, "New York", -74.0, 40.7), (2, "Hormuz coast", 56.8, 27.3),
         (4, "Gaza", 34.7, 31.7), (5, "Kyiv", 30.5, 50.5),
-        (6, "Bogor", 106.8, -6.6), (9, "Bangkok", 100.5, 13.75),
-        (10, "Cologne", 7.0, 50.9), (16, "London", -0.1, 51.5),
+        (6, "Bogor", 106.8, -6.6), (12, "Bangkok", 100.5, 13.75),
+        (13, "Cologne", 7.0, 50.9), (16, "London", -0.1, 51.5),
         (17, "Kuala Lumpur", 101.7, 3.1), (19, "Savasleyka", 43.3, 55.6),
-        (21, "Sanaa", 44.2, 15.4), (22, "Baghdad", 44.4, 33.3),
+        (21, "Sanaa", 44.2, 15.4), (7, "Baghdad", 44.4, 33.3),
         (23, "Suva", 178.4, -17.7), (24, "Caracas", -66.9, 10.5),
         (25, "Mumbai", 72.8, 19.1), (26, "Sydney", 151.2, -33.9),
         (28, "Nairobi", 36.8, -1.3), (31, "Santa Clara", -121.9, 37.4),
-        (32, "Oslo", 10.75, 59.9), (33, "Madrid", -3.7, 40.4)]
+        (32, "Oslo", 10.75, 59.9), (9, "Madrid", -3.7, 40.4)]
 NA = [(-168,66),(-165,60),(-158,58),(-152,60),(-140,60),(-135,57),(-130,54),
  (-125,49),(-124,42),(-122.5,38),(-122,36),(-120,34),(-114,29),(-110,24),
  (-105,20),(-97,16),(-94,17),(-90,14),(-86,12),(-83,9),(-80,8),(-77,7),
@@ -285,6 +285,24 @@ def scene(d, kind, x, y, w, h, hue):
                       outline=(80, 80, 80))
         d.polygon([(x + w // 2 - 8, y + 8), (x + w // 2, y + 2), (x + w // 2 + 8, y + 8),
                    (x + w // 2 + 4, y + 16), (x + w // 2 - 4, y + 16)], fill=(240, 120, 20))
+    elif kind == "iraq":
+        d.rectangle([x + 12, y + 18, x + w - 12, y + h - 14], fill=(200, 190, 160))
+        for bx in [x + 20, x + w // 2 - 5, x + w - 32]:
+            d.rectangle([bx, y + 24, bx + 10, y + h - 14], fill=(120, 110, 90))
+        d.polygon([(x + 10, y + 18), (x + w // 2, y + 6), (x + w - 10, y + 18)],
+                  fill=(150, 40, 40))
+        d.rectangle([x + w - 22, y + 8, x + w - 20, y + 26], fill=(60, 60, 60))
+        d.polygon([(x + w - 22, y + 8), (x + w - 8, y + 12), (x + w - 22, y + 16)],
+                  fill=(200, 40, 40))
+    elif kind == "spain":
+        d.rectangle([x + w // 2 - 26, y + 20, x + w // 2 + 26, y + h - 14],
+                    fill=(220, 210, 190), outline=(80, 80, 80))
+        d.rectangle([x + w // 2 - 26, y + 20, x + w // 2 + 26, y + 28], fill=(200, 40, 40))
+        d.rectangle([x + w // 2 - 26, y + h - 22, x + w // 2 + 26, y + h - 14],
+                    fill=(240, 200, 40))
+        d.rectangle([x + w // 2 - 12, y + 6, x + w // 2 + 12, y + 20], fill=(255, 255, 255),
+                    outline=(40, 40, 40))
+        d.line([x + w // 2 - 8, y + 13, x + w // 2 + 8, y + 13], fill=(40, 40, 40), width=2)
     else:  # synagogue
         d.rectangle([x + 16, y + 20, x + w - 16, y + h - 16], fill=(190, 180, 160))
         d.polygon([(x + w // 2 - 12, y + 6), (x + w // 2, y + 16), (x + w // 2 + 12, y + 6)],
@@ -471,7 +489,7 @@ def assemble():
            font=F("DejaVuSans.ttf", 7), fill=INK)
     d.text((678, 1008), "REPORTED 1 outlet · CLAIM one side, unverified",
            font=F("DejaVuSans.ttf", 7), fill=INK)
-    d.text((14, 1016), "Sources: Reuters · AP · ONS · NPR · Bangkok Post · Copernicus · Fiji MFA",
+    d.text((14, 1016), "Sources: Reuters · AP · AAP · ONS · NPR · Bangkok Post · Copernicus · Fiji MFA",
            font=F("DejaVuSans.ttf", 7), fill=GREY)
     # --- asserts ---
     content = " ".join([h["head"] + " " + h["deck"] for h in HEROES] +
